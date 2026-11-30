@@ -62,14 +62,29 @@
   "lab": {
     "meta": {
       "title": "Lab — AI experiments | Hipolit Badowski",
-      "description": "A Vienna DevOps engineer's after-hours log: RACCOON FPS (a Godot immersive sim), Blender assets over MCP, and NEONFEHLER, a first novel in review.",
-      "lastModified": "2026-07-18"
+      "description": "A Vienna DevOps engineer's after-hours log: RACCOON FPS in Godot, Blender assets, NEONFEHLER in review, and a November progress report.",
+      "lastModified": "2026-11-30"
     },
     "eyebrow": "Lab",
     "title": "The things I build after hours.",
-    "intro": "Infrastructure is the day job. This is everything else: the game, the 3D, the novel I keep coming back to because building them is the part I love. I'll share each one here as it grows, mess and all.",
+    "intro": "Infrastructure is the day job. This is everything else: the game, the 3D, the novel, and the tooling that keeps dragging them forward. July was a snapshot. November is the progress report, mess and all.",
     "backLabel": "Back to home",
     "entries": [
+      {
+        "slug": "what-grew-since-july",
+        "date": "2026-11-30",
+        "dateLabel": "30 November 2026",
+        "title": "What grew while I wasn't posting",
+        "tags": ["Progress", "Godot", "Blender", "Writing", "AI"],
+        "sections": [
+          { "body": "The last Lab entry was a snapshot from July. Since then the projects kept moving, mostly after midnight and mostly on my machine. No grand release announcement here, just the diff: what is sturdier now, what is still awkward, and what I am doing next." },
+          { "heading": "RACCOON FPS got a shared brain", "body": "The three enemy archetypes used to be three separate piles of logic. In August they converged on one behaviour tree. The Doom brute went first, the Deus Ex agent followed, and the tactical guard came last with a broken fire rate fixed in the same pass. Cleared districts now stay cleared after a save, and solving a district in different ways changes what happens next. There is also a cinematic push-in and a 14-suite gate that includes a full-campaign playthrough, stealth, traversal, save and restore, and the fire chain. The city is still a mess, but it is a mess with tests." },
+          { "heading": "Blender grew a workbench", "body": "The MCP route shipped animated props and a warehouse GLB in the game, then produced something I did not expect: a measured desk. The local project specifies a 1400 × 700 × 750 mm birch-plywood build from 27 mm parts, with 20 × 50 × 3 mm floor glides. It exports a .blend, a GLB, a render, and an offline HTML notebook with a cutting list, eight build steps, an exploded view, and a static render that survives JavaScript being switched off. It is furniture, but it is also the Blender-to-Godot handoff in miniature." },
+          { "heading": "NEONFEHLER got a release pipeline", "body": "The novel is still in review, not on Amazon. The repo holds 26 chapters, roughly 71,275 words, the cover, chapter illustrations, and a Docker build that produces a Kindle EPUB and a paperback interior PDF. KDP feedback from April was triaged: the missing-table-of-contents warning came from uploading a PDF to the Kindle flow, and most of the 190 spelling flags were names and invented words. Chapter 4 appears in the commit log at least six times, which is probably the most honest statistic here. Next is the EPUB re-upload, a preview check, and a wraparound cover built from the final page count." },
+          { "heading": "Skill Mania got a control room", "body": "Useful bits do not stay trapped in side projects. Skill Mania now has a local Go manager behind a loopback-only interface, installable workflow packages, a curated MCP installer, and game-development skills for Godot levels, quests, Blender assets, and gameplay review. Saved benchmarks and cross-model evaluation sit next to the skills they measure, so a workflow can be compared instead of merely admired. The {{skill-mania}} link in the first entry is no longer a pointer to a folder of ideas. It is where the lessons get packaged." },
+          { "heading": "What happens next", "body": "I will push the raccoon work from my machine to the remote, finish the EPUB re-upload for NEONFEHLER, and turn the Blender handoff into something reusable. The day job still pays for the hardware. The after-hours job is making these little systems honest enough to survive without me watching every step." }
+        ]
+      },
       {
         "slug": "ai-outside-infrastructure",
         "date": "2026-07-17",
