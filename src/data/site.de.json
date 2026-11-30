@@ -4,89 +4,60 @@
   "languageName": "Deutsch",
   "prefix": "/de",
   "meta": {
-    "homeTitle": "DevOps Engineer Wien | Hipolit Badowski",
-    "homeDescription": "Infrastruktur sollte langweilig sein. DevOps Engineer Hipolit Badowski in Wien baut Cloud-Plattformen, agentische AI-Infrastruktur und private lokale LLM-Systeme.",
-    "lastModified": "2026-07-18",
-    "themeColor": "#071521"
+    "homeTitle": "Im Aufbau | Hipolit Badowski",
+    "homeDescription": "Im Aufbau: Der Wiener DevOps Engineer Hipolit Badowski baut diese Website neu. Lab ansehen oder Kontakt aufnehmen.",
+    "lastModified": "2026-11-30",
+    "themeColor": "#070a13"
   },
+  "socialImageAlt": "Hipolit Badowski arbeitet mit einem Team an einem Tisch mit Laptops",
   "skip": "Zum Inhalt springen",
   "nav": {
     "aria": "Hauptnavigation",
     "homeAria": "Startseite von Hipolit Badowski",
     "role": "DevOps Engineer · Wien",
-    "work": "Arbeit",
-    "project": "Building",
+    "home": "Start",
     "lab": "Lab",
-    "contact": "Kontakt",
+    "email": "E-Mail",
+    "github": "GitHub",
     "menuOpen": "Navigation öffnen",
     "menuClose": "Navigation schließen",
     "language": "Sprache"
   },
-  "hero": {
-    "eyebrow": "Selbstständiger DevOps Engineer in Wien · Remote in Europa",
-    "title": "DevOps Engineer in Wien.",
-    "lede": "Infrastruktur sollte langweilig sein. Ich baue Cloud-Plattformen, agentische AI-Infrastruktur und private lokale LLM-Systeme, die absichtlich langweilig bleiben.",
-    "primaryAction": "Infrastruktur besprechen",
-    "secondaryAction": "GitHub",
-    "expertiseLabel": "Arbeitsfelder",
-    "expertise": "Cloud-Plattformen · CI/CD · Agentische AI-Infrastruktur · Private lokale LLMs",
-    "portraitAlt": "Hipolit Badowski arbeitet mit einem Team an einem Tisch mit Laptops",
-    "portraitCaption": "Hipolit Badowski · Wien"
-  },
-  "work": {
-    "eyebrow": "Was ich mache",
-    "title": "DevOps- und AI-Infrastruktur, von Anfang bis Betrieb.",
-    "intro": "Von Cloud-Grundlagen bis Production AI: Änderungen sicherer machen, ohne das System schwerer zu machen.",
-    "items": [
-      {
-        "index": "01",
-        "label": "Plattformen",
-        "title": "Klare Grundlagen.",
-        "body": "Cloud- und Kubernetes-Umgebungen mit Grenzen, die Teams verstehen und verantworten können.",
-        "tools": "AWS · GCP · Kubernetes · Terraform"
-      },
-      {
-        "index": "02",
-        "label": "Delivery",
-        "title": "Releases ohne Theater.",
-        "body": "Nachvollziehbare Pipelines, brauchbare Rollback-Punkte und weniger manuelle Choreografie.",
-        "tools": "GitHub Actions · GitLab CI · GitOps"
-      },
-      {
-        "index": "03",
-        "label": "Betrieb",
-        "title": "Weniger Rätselraten.",
-        "body": "Signale, Runbooks und Incident-Follow-up, die helfen, wenn es in Produktion laut wird.",
-        "tools": "Prometheus · Grafana · Linux"
-      },
-      {
-        "index": "04",
-        "label": "AI-Infrastruktur",
-        "title": "Privat per Design.",
-        "body": "Agent Runtimes und private lokale LLM-Systeme für kontrollierte Umgebungen, in denen Modelle, Tools und Daten vor Ort bleiben sollen.",
-        "tools": "Lokale Inferenz · Agent Runtimes · Model Serving · AI Observability"
-      }
-    ]
-  },
-  "project": {
-    "eyebrow": "Open Source",
-    "title": "Skill Mania.",
-    "body": "Eine Quelle für Agent Skills, verpackt für Codex, Claude Code und GitHub Copilot.",
-    "action": "Repository ansehen",
-    "path": "github.com/badowhp/skill-mania"
-  },
-  "method": {
-    "eyebrow": "So arbeite ich",
-    "title": "Verstehen → vereinfachen → dokumentieren.",
-    "body": "Kleine, nachvollziehbare Änderungen. Klarer Rollback. Kontext für das Team."
-  },
-  "contact": {
-    "eyebrow": "Kontakt",
-    "title": "Was fühlt sich fragil an?",
-    "body": "Schick mir das Problem. Ich sage direkt, wo ich helfen kann—und wo nicht.",
-    "email": "E-Mail",
-    "linkedin": "LinkedIn",
-    "github": "GitHub"
+  "construction": {
+    "eyebrow": "Achtung · Website wird neu gebaut · Wien",
+    "title": "Im Aufbau.",
+    "lede": "Die Farbe ist noch feucht und der Kran ist wach. Hipolit baut diese Ecke des Internets neu; das Lab bleibt offen und das Postfach auch.",
+    "primaryAction": "Lab ansehen",
+    "secondaryAction": "Hipolit mailen",
+    "hint": "Tippe auf die Szene für Funken.",
+    "meterLabel": "Umbau-Fortschritt",
+    "meterValue": "99 %",
+    "meterNote": "Die letzten 1 % sind offenbar eine Runde Farbe trocknen.",
+    "sceneAlt": "Animierte Baustelle: Ein Warnschild wackelt, während eine Abrisskugel an einem blinkenden Verkehrskegel vorbeischwingt",
+    "signTitle": "BETRETEN VERBOTEN",
+    "signSubtitle": "Hier entsteht was Interessantes",
+    "ticker": "Im Aufbau · Umbau läuft · Das Lab bleibt offen · Kaffee ist tragend · ",
+    "status": {
+      "eyebrow": "Hinter dem Absperrband",
+      "title": "Nichts kaputt. Es kriegt nur ein neues Outfit.",
+      "items": [
+        {
+          "index": "01",
+          "title": "Weiter online",
+          "body": "Das Lab ist offen. Alte Portfolio-Links werden gerade zu etwas Kleinerem und Seltsamerem umgebaut."
+        },
+        {
+          "index": "02",
+          "title": "Neue Farbe",
+          "body": "Ein neues erstes Bild, eine Abrisskugel und ein Fortschrittsmesser, der sich weigert, 100 % zu erreichen."
+        },
+        {
+          "index": "03",
+          "title": "Bald zurück",
+          "body": "Kein versprochenes Datum. Nur ein laufender Umbau und ein direkter Draht, falls du Hipolit jetzt brauchst."
+        }
+      ]
+    }
   },
   "lab": {
     "meta": {

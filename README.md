@@ -1,16 +1,18 @@
 # hipo.is-a.dev
 
-A compact, bilingual portfolio for Hipolit Badowski, a Vienna-based DevOps engineer working across cloud platforms, agentic AI infrastructure, and private local LLM systems.
+A compact, bilingual site for Hipolit Badowski, a Vienna-based DevOps engineer working across cloud platforms, agentic AI infrastructure, and private local LLM systems. The home routes currently show a deliberate, temporary funky under-construction page with a CSS-and-canvas animation; the Lab remains the curated long-form surface.
 
 ## Architecture
 
 - `src/data/site.en.json` and `src/data/site.de.json` contain all localized interface copy.
-- `src/templates.mjs` owns the shared home, navigation, footer, metadata, structured data, and 404 templates.
+- `src/templates.mjs` owns the shared construction home, navigation, footer, metadata, structured data, Lab, and 404 templates.
 - `scripts/build.mjs` validates content and writes the deployable `_site/` artifact.
 - `scripts/check.mjs` validates metadata, language alternates, internal links, assets, headings, CSP rules, the deliberately small route set, and publishing files.
-- `assets/css/main.css`, `assets/js/main.js`, `assets/logo-hipo.svg`, and `assets/img/ich.jpg` are the only public design/runtime sources.
+- `assets/css/main.css`, `assets/js/main.js`, `assets/logo-hipo.svg` (the load-path H mark), and `assets/img/ich.jpg` are the only public design/runtime sources. The construction animation is scoped to `body.construction-page` in the same CSS and JS files.
 
-There is no runtime framework, content feed, RSS, per-post route, remote font, analytics, third-party script, or client-side translation. The Lab (`/lab/`, `/de/lab/`) is a single hand-authored page rendered from the same localized JSON, not a blog engine.
+There is no runtime framework, content feed, RSS, per-post route, remote font, analytics, third-party script, or client-side translation. The construction home uses scoped CSS keyframes plus a small canvas spark layer in `assets/js/main.js`; it degrades to a readable static sign under `prefers-reduced-motion`. The Lab (`/lab/`, `/de/lab/`) is a single hand-authored page rendered from the same localized JSON, not a blog engine.
+
+The construction home is a temporary, user-requested exception documented in `DESIGN.md`. The Lab and 404 keep the restrained operations-brief visual system; reverting the exception restores the original portfolio home.
 
 ## Local Development
 

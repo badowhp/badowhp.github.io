@@ -4,89 +4,60 @@
   "languageName": "English",
   "prefix": "",
   "meta": {
-    "homeTitle": "DevOps Engineer Vienna | Hipolit Badowski",
-    "homeDescription": "Infrastructure should be boring. Hipolit Badowski is a Vienna-based DevOps engineer building cloud platforms, agentic AI infrastructure, and private local LLMs.",
-    "lastModified": "2026-07-18",
-    "themeColor": "#071521"
+    "homeTitle": "Under Construction | Hipolit Badowski",
+    "homeDescription": "Under construction: Hipolit Badowski, a Vienna-based DevOps engineer, is rebuilding this site. Explore the Lab or get in touch.",
+    "lastModified": "2026-11-30",
+    "themeColor": "#070a13"
   },
+  "socialImageAlt": "Hipolit Badowski working with a team at a table with laptops",
   "skip": "Skip to content",
   "nav": {
     "aria": "Primary navigation",
     "homeAria": "Hipolit Badowski home",
     "role": "DevOps Engineer · Vienna",
-    "work": "Work",
-    "project": "Building",
+    "home": "Home",
     "lab": "Lab",
-    "contact": "Contact",
+    "email": "Email",
+    "github": "GitHub",
     "menuOpen": "Open navigation",
     "menuClose": "Close navigation",
     "language": "Language"
   },
-  "hero": {
-    "eyebrow": "Independent DevOps engineer in Vienna · Remote across Europe",
-    "title": "DevOps Engineer in Vienna.",
-    "lede": "Infrastructure should be boring. I build cloud platforms, agentic AI infrastructure, and private local LLM systems that stay boring on purpose.",
-    "primaryAction": "Let's talk infrastructure",
-    "secondaryAction": "GitHub",
-    "expertiseLabel": "Working across",
-    "expertise": "Cloud platforms · CI/CD · Agentic AI infrastructure · Private local LLMs",
-    "portraitAlt": "Hipolit Badowski working with a team at a table with laptops",
-    "portraitCaption": "Hipolit Badowski · Vienna"
-  },
-  "work": {
-    "eyebrow": "What I do",
-    "title": "DevOps and AI infrastructure, end to end.",
-    "intro": "From cloud foundations to production AI: make change safer without making the system heavier.",
-    "items": [
-      {
-        "index": "01",
-        "label": "Platforms",
-        "title": "Clear foundations.",
-        "body": "Cloud and Kubernetes environments with boundaries teams can understand and own.",
-        "tools": "AWS · GCP · Kubernetes · Terraform"
-      },
-      {
-        "index": "02",
-        "label": "Delivery",
-        "title": "Releases without theatre.",
-        "body": "Reviewable pipelines, useful rollback points, and less manual choreography.",
-        "tools": "GitHub Actions · GitLab CI · GitOps"
-      },
-      {
-        "index": "03",
-        "label": "Operations",
-        "title": "Less guesswork.",
-        "body": "Signals, runbooks, and incident follow-up that help when production gets loud.",
-        "tools": "Prometheus · Grafana · Linux"
-      },
-      {
-        "index": "04",
-        "label": "AI infrastructure",
-        "title": "Private by design.",
-        "body": "Agent runtimes and private local LLM systems for controlled environments where models, tools, and data need to stay close.",
-        "tools": "Local inference · Agent runtimes · Model serving · AI observability"
-      }
-    ]
-  },
-  "project": {
-    "eyebrow": "Open source",
-    "title": "Skill Mania.",
-    "body": "One source of truth for agent skills, packaged for Codex, Claude Code, and GitHub Copilot.",
-    "action": "View repository",
-    "path": "github.com/badowhp/skill-mania"
-  },
-  "method": {
-    "eyebrow": "How I work",
-    "title": "Understand → simplify → document.",
-    "body": "Small, reviewable changes. Clear rollback. Context left behind."
-  },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Got a fragile part?",
-    "body": "Send me the problem. I’ll tell you where I can help—and where I can’t.",
-    "email": "Email",
-    "linkedin": "LinkedIn",
-    "github": "GitHub"
+  "construction": {
+    "eyebrow": "Caution · Site being rebuilt · Vienna",
+    "title": "Under construction.",
+    "lede": "The paint is wet and the crane is awake. Hipolit is rebuilding this corner of the internet; the Lab is still open and the inbox still works.",
+    "primaryAction": "Peek into the Lab",
+    "secondaryAction": "Email Hipolit",
+    "hint": "Tap the scene for sparks.",
+    "meterLabel": "Rebuild progress",
+    "meterValue": "99%",
+    "meterNote": "The last 1% is apparently a round of paint drying.",
+    "sceneAlt": "Animated construction scene: a caution sign wobbles while a wrecking ball swings past a blinking traffic cone",
+    "signTitle": "DO NOT ENTER",
+    "signSubtitle": "Interesting stuff happening",
+    "ticker": "Under construction · Rebuild in progress · The Lab is still open · Coffee is load bearing · ",
+    "status": {
+      "eyebrow": "Behind the tape",
+      "title": "Nothing broke. It's getting a new outfit.",
+      "items": [
+        {
+          "index": "01",
+          "title": "Still online",
+          "body": "The Lab is open. Old portfolio links are being rewired into something smaller and stranger."
+        },
+        {
+          "index": "02",
+          "title": "New paint",
+          "body": "A new first viewport, a wrecking ball, and a progress meter that refuses to hit 100%."
+        },
+        {
+          "index": "03",
+          "title": "Back shortly",
+          "body": "No promised date. Just a rebuild in progress and a direct line if you need Hipolit now."
+        }
+      ]
+    }
   },
   "lab": {
     "meta": {

@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, homePath, labPath } from "../src/config.mjs";
-import { renderHome, renderLab, renderNotFound } from "../src/templates.mjs";
+import { renderConstruction, renderLab, renderNotFound } from "../src/templates.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(ROOT, "_site");
@@ -15,8 +15,17 @@ async function loadData(locale) {
     data.locale !== locale
     || !data.languageCode
     || !data.meta?.homeTitle
+    || !data.meta?.homeDescription
     || !/^\d{4}-\d{2}-\d{2}$/.test(data.meta?.lastModified)
-    || data.work?.items?.length !== 4
+    || !data.socialImageAlt
+    || !data.nav?.home
+    || !data.nav?.lab
+    || !data.nav?.email
+    || !data.nav?.github
+    || !data.construction?.title
+    || !data.construction?.lede
+    || !data.construction?.sceneAlt
+    || !data.construction?.status?.items?.length
   ) {
     throw new Error(`${filename}: invalid locale data contract`);
   }
@@ -87,7 +96,7 @@ async function build() {
   const alternatePaths = { en: homePath("en"), de: homePath("de") };
   for (const locale of ["en", "de"]) {
     const data = dataByLocale[locale];
-    await writeRoute(homePath(locale), renderHome({ data, alternatePaths }));
+    await writeRoute(homePath(locale), renderConstruction({ data, alternatePaths }));
   }
 
   const labAlternatePaths = { en: labPath("en"), de: labPath("de") };

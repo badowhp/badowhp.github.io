@@ -53,22 +53,22 @@ const htmlByRoute = new Map();
 const idsByRoute = new Map();
 const seoExpectations = {
   "/": {
-    title: "DevOps Engineer Vienna | Hipolit Badowski",
-    heading: "DevOps Engineer in Vienna.",
-    descriptionPhrase: "Vienna-based DevOps engineer",
-    visiblePhrase: "Independent DevOps engineer in Vienna",
-    offerPhrases: ["Agentic AI infrastructure", "private local LLM systems"],
-    lastModified: "2026-07-18",
+    title: "Under Construction | Hipolit Badowski",
+    heading: "Under construction.",
+    descriptionPhrase: "Under construction: Hipolit Badowski",
+    visiblePhrase: "The paint is wet and the crane is awake.",
+    visiblePhrases: ["Peek into the Lab", "Email Hipolit"],
+    lastModified: "2026-11-30",
     alternateLocale: "de_AT",
     city: "Vienna"
   },
   "/de/": {
-    title: "DevOps Engineer Wien | Hipolit Badowski",
-    heading: "DevOps Engineer in Wien.",
-    descriptionPhrase: "DevOps Engineer Hipolit Badowski in Wien",
-    visiblePhrase: "Selbstständiger DevOps Engineer in Wien",
-    offerPhrases: ["agentische AI-Infrastruktur", "private lokale LLM-Systeme"],
-    lastModified: "2026-07-18",
+    title: "Im Aufbau | Hipolit Badowski",
+    heading: "Im Aufbau.",
+    descriptionPhrase: "Im Aufbau: Der Wiener DevOps Engineer Hipolit Badowski",
+    visiblePhrase: "Die Farbe ist noch feucht und der Kran ist wach.",
+    visiblePhrases: ["Lab ansehen", "Hipolit mailen"],
+    lastModified: "2026-11-30",
     alternateLocale: "en_GB",
     city: "Vienna"
   }
@@ -114,20 +114,20 @@ for (const [route, html] of htmlByRoute) {
   if (seoExpectation) {
     const bodyHtml = html.slice(html.indexOf("<body"));
     if (!html.includes(`<title>${seoExpectation.title}</title>`)) {
-      errors.push(`${route}: title is not aligned with the local DevOps search target`);
+      errors.push(`${route}: title does not announce the construction state`);
     }
-    if (!html.includes(`<h1 id="hero-title">${seoExpectation.heading}</h1>`)) {
-      errors.push(`${route}: H1 is not aligned with the local DevOps search target`);
+    if (!html.includes(`<h1 id="construction-title">${seoExpectation.heading}</h1>`)) {
+      errors.push(`${route}: H1 does not announce the construction state`);
     }
     const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1] || "";
     if (!description.includes(seoExpectation.descriptionPhrase)) {
-      errors.push(`${route}: description is missing the local DevOps search target`);
+      errors.push(`${route}: description is missing the construction-state phrase`);
     }
     if (!bodyHtml.includes(seoExpectation.visiblePhrase)) {
-      errors.push(`${route}: visible content is missing the local DevOps search target`);
+      errors.push(`${route}: visible content is missing the construction lede`);
     }
-    for (const phrase of seoExpectation.offerPhrases) {
-      if (!bodyHtml.includes(phrase)) errors.push(`${route}: visible content is missing AI offer phrase: ${phrase}`);
+    for (const phrase of seoExpectation.visiblePhrases) {
+      if (!bodyHtml.includes(phrase)) errors.push(`${route}: visible content is missing action phrase: ${phrase}`);
     }
     const alternateCount = (html.match(/<link rel="alternate" hreflang=/g) || []).length;
     if (alternateCount !== 3) errors.push(`${route}: expected three language alternate links, found ${alternateCount}`);
@@ -148,20 +148,18 @@ for (const [route, html] of htmlByRoute) {
       try {
         const schema = JSON.parse(jsonLd);
         const website = schema["@graph"]?.find((entry) => entry["@type"] === "WebSite");
-        const profile = schema["@graph"]?.find((entry) => entry["@type"] === "ProfilePage");
-        const person = profile?.mainEntity;
+        const page = schema["@graph"]?.find((entry) => entry["@type"] === "WebPage");
+        const person = schema["@graph"]?.find((entry) => entry["@type"] === "Person");
         if (website?.alternateName !== "hipo.is-a.dev") {
           errors.push(`${route}: WebSite schema is missing its alternate name`);
         }
         if (
-          profile?.dateModified !== seoExpectation.lastModified
+          page?.dateModified !== seoExpectation.lastModified
           || person?.jobTitle !== "DevOps Engineer"
           || person?.address?.addressLocality !== seoExpectation.city
           || !person?.description?.includes(seoExpectation.descriptionPhrase)
-          || !person?.knowsAbout?.includes("Agentic AI infrastructure")
-          || !person?.knowsAbout?.includes("Private local LLM systems")
         ) {
-          errors.push(`${route}: Person schema is not aligned with the local DevOps search target`);
+          errors.push(`${route}: construction schema is not aligned with the published state`);
         }
       } catch {
         errors.push(`${route}: JSON-LD is invalid JSON`);

@@ -1,9 +1,10 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
-  <title id="title">Hipolit Badowski</title>
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="#071521"/>
-  <path fill="#EDF3F5" d="M13 14h8v36h-8z"/>
-  <path fill="#EDF3F5" d="M31 14h8v36h-8z"/>
-  <path fill="#EDF3F5" d="M21 28h10v8H21z"/>
-  <path fill="#EDF3F5" d="M43 26h8v24h-8z"/>
-  <rect x="43" y="14" width="8" height="8" rx="1.5" fill="#7AD7CF"/>
+  <title id="title">Hipolit Badowski — load-path H mark</title>
+  <g stroke="#071521" stroke-width="3" stroke-linejoin="round">
+    <path d="M12 9h10l3 3v40l-3 3H12l-3-3V12z" fill="#F7F4E8"/>
+    <path d="M42 9h10l3 3v40l-3 3H42l-3-3V12z" fill="#F7F4E8"/>
+  </g>
+  <path d="M23 38l8-8h8l8-8" stroke="#071521" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M23 38l8-8h8l8-8" stroke="#7AD7CF" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="29" y="24" width="12" height="12" fill="#FFE14D" stroke="#071521" stroke-width="3"/>
 </svg>

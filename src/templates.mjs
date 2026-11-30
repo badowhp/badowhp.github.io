@@ -14,13 +14,6 @@ function absolute(path) {
   return new URL(path, SITE.url).href;
 }
 
-function phraseHtml(value) {
-  return String(value)
-    .split(" · ")
-    .map((part) => `<span class="phrase">${escapeHtml(part)}</span>`)
-    .join("&#160;· ");
-}
-
 function labBody(text) {
   return escapeHtml(text).replaceAll(
     "{{skill-mania}}",
@@ -32,7 +25,8 @@ function safeJson(value) {
   return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
-function schemaForHome(data, path) {
+function schemaForConstruction(data, path) {
+  const url = absolute(path);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,53 +39,32 @@ function schemaForHome(data, path) {
         inLanguage: ["en-GB", "de-AT"]
       },
       {
-        "@type": "ProfilePage",
-        "@id": `${absolute(path)}#profile`,
-        url: absolute(path),
-        name: data.meta.homeTitle,
+        "@type": "WebPage",
+        "@id": `${url}#construction`,
+        url,
+        name: data.construction.title,
         description: data.meta.homeDescription,
         dateModified: data.meta.lastModified,
         inLanguage: data.languageCode,
         isPartOf: { "@id": `${SITE.url}/#website` },
-        mainEntity: {
-          "@type": "Person",
-          "@id": `${SITE.url}/#person`,
-          name: SITE.name,
-          jobTitle: "DevOps Engineer",
-          description: data.meta.homeDescription,
-          image: absolute(SITE.image),
-          url: `${SITE.url}/`,
-          email: SITE.emailHref,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Vienna",
-            addressCountry: "AT"
-          },
-          sameAs: [SITE.github, SITE.linkedin],
-          knowsAbout: [
-            "DevOps engineering",
-            "Platform engineering",
-            "Agentic AI infrastructure",
-            "Private local LLM systems",
-            "Local LLM deployment",
-            "Kubernetes",
-            "Cloud infrastructure",
-            "Continuous delivery",
-            "Infrastructure as code",
-            "Production operations"
-          ],
-          knowsLanguage: ["English", "German"]
-        }
+        about: { "@id": `${SITE.url}/#person` }
       },
       {
-        "@type": "SoftwareSourceCode",
-        "@id": `${SITE.project}#software`,
-        name: "Skill Mania",
-        description: data.project.body,
-        codeRepository: SITE.project,
-        url: SITE.project,
-        author: { "@id": `${SITE.url}/#person` },
-        keywords: ["AI agent skills", "Codex", "Claude Code", "GitHub Copilot"]
+        "@type": "Person",
+        "@id": `${SITE.url}/#person`,
+        name: SITE.name,
+        jobTitle: "DevOps Engineer",
+        description: data.meta.homeDescription,
+        image: absolute(SITE.image),
+        url: `${SITE.url}/`,
+        email: SITE.emailHref,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Vienna",
+          addressCountry: "AT"
+        },
+        sameAs: [SITE.github, SITE.linkedin],
+        knowsLanguage: ["English", "German"]
       }
     ]
   };
@@ -170,6 +143,7 @@ function layout({
   const alternateDe = alternatePaths?.de;
   const xDefault = alternateEn;
   const alternateLocale = data.locale === "de" ? "en_GB" : "de_AT";
+  const socialAlt = data.socialImageAlt || SITE.name;
 
   return `<!doctype html>
 <html lang="${escapeHtml(data.languageCode)}">
@@ -199,12 +173,12 @@ function layout({
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="841">
   <meta property="og:image:height" content="897">
-  <meta property="og:image:alt" content="${escapeHtml(data.hero.portraitAlt)}">
+  <meta property="og:image:alt" content="${escapeHtml(socialAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${absolute(SITE.image)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(data.hero.portraitAlt)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(socialAlt)}">
   <link rel="icon" href="${SITE.logo}" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -224,20 +198,19 @@ function layout({
 function navLinks(data, path, mobile = false) {
   const home = homePath(data.locale);
   const lab = labPath(data.locale);
-  const isHome = path === home;
   const items = [
-    { id: "work", label: data.nav.work, href: `${isHome ? "" : home}#work`, section: true },
-    { id: "project", label: data.nav.project, href: `${isHome ? "" : home}#project`, section: true },
-    { id: "lab", label: data.nav.lab, href: lab, section: false, current: path === lab },
-    { id: "contact", label: data.nav.contact, href: `${isHome ? "" : home}#contact`, section: true }
+    { id: "home", label: data.nav.home, href: home, current: path === home },
+    { id: "lab", label: data.nav.lab, href: lab, current: path === lab },
+    { id: "email", label: data.nav.email, href: SITE.emailHref },
+    { id: "github", label: data.nav.github, href: SITE.github, external: true }
   ];
 
   return items.map((item) => {
     const className = mobile ? "mobile-menu-link" : "site-nav-link";
     const active = item.current ? " is-active" : "";
-    const sectionAttr = item.section ? ` data-section-link="${item.id}"` : "";
     const current = item.current ? ' aria-current="page"' : "";
-    return `<a class="${className}${active}" href="${item.href}"${sectionAttr}${current}>${escapeHtml(item.label)}</a>`;
+    const external = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `<a class="${className}${active}" href="${item.href}"${current}${external}>${escapeHtml(item.label)}</a>`;
   }).join("\n          ");
 }
 
@@ -298,93 +271,74 @@ function siteFooter(data) {
   </footer>`;
 }
 
-export function renderHome({ data, alternatePaths }) {
+export function renderConstruction({ data, alternatePaths }) {
   const path = homePath(data.locale);
-  const work = data.work.items.map((item) => `<article class="work-row">
-          <span class="work-index">${escapeHtml(item.index)}</span>
-          <div class="work-name">
-            <p>${escapeHtml(item.label)}</p>
-            <h3>${escapeHtml(item.title)}</h3>
-          </div>
-          <p class="work-body">${escapeHtml(item.body)}</p>
-          <p class="work-tools">${escapeHtml(item.tools)}</p>
-        </article>`).join("\n        ");
+  const construction = data.construction;
+  const status = construction.status.items.map((item) => `<li>
+            <b aria-hidden="true">${escapeHtml(item.index)}</b>
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </div>
+          </li>`).join("\n          ");
+  const tickerItem = `<span>${escapeHtml(construction.ticker)}</span>`;
 
-  const body = `<main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">${phraseHtml(data.hero.eyebrow)}</p>
-          <h1 id="hero-title">${escapeHtml(data.hero.title)}</h1>
-          <p class="hero-lede">${escapeHtml(data.hero.lede)}</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="${SITE.emailHref}">${escapeHtml(data.hero.primaryAction)}</a>
-            <a class="text-link" href="${SITE.github}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.hero.secondaryAction)} <span aria-hidden="true">↗</span></a>
+  const body = `<main id="main" class="construction-main">
+    <section class="construction-hero" data-construction-stage aria-labelledby="construction-title">
+      <canvas class="construction-sparks" id="construction-sparks" aria-hidden="true"></canvas>
+      <span class="hazard-strip hazard-strip-top" aria-hidden="true"></span>
+      <div class="container construction-grid">
+        <div class="construction-copy">
+          <p class="construction-eyebrow">${escapeHtml(construction.eyebrow)}</p>
+          <h1 id="construction-title">${escapeHtml(construction.title)}</h1>
+          <p class="construction-lede">${escapeHtml(construction.lede)}</p>
+          <div class="construction-actions">
+            <a class="button button-funk" href="${labPath(data.locale)}">${escapeHtml(construction.primaryAction)} <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="${SITE.emailHref}">${escapeHtml(construction.secondaryAction)} <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-expertise">
-            <span>${escapeHtml(data.hero.expertiseLabel)}</span>
-            <strong>${escapeHtml(data.hero.expertise)}</strong>
-          </p>
+          <div class="construction-meter" role="group" aria-label="${escapeHtml(construction.meterLabel)}">
+            <div class="meter-row"><span>${escapeHtml(construction.meterLabel)}</span><strong>${escapeHtml(construction.meterValue)}</strong></div>
+            <div class="meter-track" aria-hidden="true"><span class="meter-fill"></span></div>
+            <p>${escapeHtml(construction.meterNote)}</p>
+          </div>
         </div>
-        <figure class="hero-portrait">
-          <img src="${SITE.image}" alt="${escapeHtml(data.hero.portraitAlt)}" width="841" height="897" fetchpriority="high">
-          <figcaption>${escapeHtml(data.hero.portraitCaption)}</figcaption>
-        </figure>
+        <div class="construction-scene" role="img" aria-label="${escapeHtml(construction.sceneAlt)}">
+          <span class="scene-glow" aria-hidden="true"></span>
+          <span class="crane" aria-hidden="true">
+            <span class="crane-beam"></span>
+            <span class="crane-arm">
+              <span class="crane-cable"></span>
+              <span class="wrecking-ball"></span>
+            </span>
+          </span>
+          <span class="construction-sign" aria-hidden="true">
+            <span class="sign-tape sign-tape-top"></span>
+            <span class="sign-title" data-text="${escapeHtml(construction.signTitle)}">${escapeHtml(construction.signTitle)}</span>
+            <span class="sign-subtitle">${escapeHtml(construction.signSubtitle)}</span>
+            <span class="sign-tape sign-tape-bottom"></span>
+          </span>
+          <span class="cone" aria-hidden="true">
+            <span class="cone-light"></span>
+            <span class="cone-body"></span>
+            <span class="cone-base"></span>
+          </span>
+        </div>
       </div>
+      <p class="construction-hint">${escapeHtml(construction.hint)}</p>
+      <span class="hazard-strip hazard-strip-bottom" aria-hidden="true"></span>
     </section>
-
-    <section class="section work-section" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">${escapeHtml(data.work.eyebrow)}</p>
-            <h2 id="work-title">${escapeHtml(data.work.title)}</h2>
-          </div>
-          <p>${escapeHtml(data.work.intro)}</p>
-        </div>
-        <div class="work-list">
-          ${work}
-        </div>
-      </div>
-    </section>
-
-    <section class="section project-section" id="project" aria-labelledby="project-title">
-      <div class="container project-grid">
+    <div class="construction-ticker" aria-hidden="true">
+      <div class="ticker-track">${tickerItem.repeat(4)}</div>
+    </div>
+    <section class="construction-status" id="rebuild-status" aria-labelledby="status-title">
+      <div class="container status-grid">
         <div>
-          <p class="eyebrow">${escapeHtml(data.project.eyebrow)}</p>
-          <h2 id="project-title">${escapeHtml(data.project.title)}</h2>
+          <p class="eyebrow">${escapeHtml(construction.status.eyebrow)}</p>
+          <h2 id="status-title">${escapeHtml(construction.status.title)}</h2>
         </div>
-        <div class="project-copy">
-          <p>${escapeHtml(data.project.body)}</p>
-          <a class="project-link" href="${SITE.project}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(data.project.action)}</span>
-            <strong aria-hidden="true">↗</strong>
-            <small>${escapeHtml(data.project.path)}</small>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="method-strip" aria-labelledby="method-title">
-      <div class="container method-grid">
-        <p class="eyebrow">${escapeHtml(data.method.eyebrow)}</p>
-        <h2 id="method-title">${escapeHtml(data.method.title)}</h2>
-        <p>${escapeHtml(data.method.body)}</p>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow">${escapeHtml(data.contact.eyebrow)}</p>
-          <h2 id="contact-title">${escapeHtml(data.contact.title)}</h2>
-          <p class="contact-body">${escapeHtml(data.contact.body)}</p>
-        </div>
-        <div class="contact-links">
-          <a href="${SITE.emailHref}"><span>${escapeHtml(data.contact.email)}</span><strong>${SITE.email}</strong><i aria-hidden="true">→</i></a>
-          <a href="${SITE.linkedin}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(data.contact.linkedin)}</span><strong>hipolitb</strong><i aria-hidden="true">↗</i></a>
-          <a href="${SITE.github}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(data.contact.github)}</span><strong>badowhp</strong><i aria-hidden="true">↗</i></a>
-        </div>
+        <ul class="status-list">
+          ${status}
+        </ul>
       </div>
     </section>
   </main>`;
@@ -396,8 +350,8 @@ export function renderHome({ data, alternatePaths }) {
     title: data.meta.homeTitle,
     description: data.meta.homeDescription,
     body,
-    schema: schemaForHome(data, path),
-    bodyClass: "home-page"
+    schema: schemaForConstruction(data, path),
+    bodyClass: "construction-page"
   });
 }
 
